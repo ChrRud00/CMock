@@ -52,19 +52,33 @@ cmock_dep = declare_dependency(link_with: cmock_lib, include_directories: cmock_
 # - Input headers processed for the same build target must have unique
 #   basenames, because generated output names are based on @BASENAME@.
 #
+# Configuration options:
+# The generated mock filename prefix and suffix can be configured when
+# loading the CMock subproject:
+#
+#   cmock_project = subproject(
+#     'cmock',
+#     default_options: [
+#       'mock_prefix=<prefix>',
+#       'mock_suffix=<suffix>',
+#     ],
+#   )
+#
+mock_prefix = get_option('mock_prefix')
+mock_suffix = get_option('mock_suffix')
 cmock_generator = generator(
   find_program('lib/cmock.rb', native: true),
   output: [
-    'Mock@BASENAME@.h',
-    'Mock@BASENAME@.c',
+    mock_prefix + '@BASENAME@' + mock_suffix + '.h',
+    mock_prefix + '@BASENAME@' + mock_suffix + '.c',
   ],
   arguments: [
     '@EXTRA_ARGS@',
     # Keep these options after @EXTRA_ARGS@ so they override conflicting
     # values supplied directly or loaded from a CMock configuration file.
     '--mock_path=@BUILD_DIR@',
-    '--mock_prefix=Mock',
-    '--mock_suffix=',
+    '--mock_prefix=' + mock_prefix,
+    '--mock_suffix=' + mock_suffix,
     '@INPUT@',
   ],
 )

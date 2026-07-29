@@ -1,0 +1,13 @@
+option(
+  'mock_prefix',
+  type: 'string',
+  value: 'Mock',
+  description: 'Prefix for generated CMock filenames',
+)
+
+option(
+  'mock_suffix',
+  type: 'string',
+  value: '',
+  description: 'Suffix for generated CMock filenames',
+)
